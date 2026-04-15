@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gayakwada Prashanth Kumar — Mechanical Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --accent: #f87171;
+    --accent-2: #ef4444;
+    --accent-3: #fca5a5;
+    --accent-deep: #dc2626;
+    --accent-glow: rgba(248,113,113,0.13);
+    --accent-border: rgba(248,113,113,0.28);
+    --bg: #0c0707;
+    --bg-2: #120a0a;
+    --bg-card: #1a0e0e;
+    --bg-card2: #1f1212;
+    --text: #fdf0f0;
+    --text-muted: #c9908f;
+    --text-dim: #5e3030;
+    --border: rgba(248,113,113,0.1);
+    --nav-h: 68px;
+    --radius: 16px;
+  }
+  [data-theme="light"] {
+    --bg: #fff5f5;
+    --bg-2: #ffeaea;
+    --bg-card: #ffffff;
+    --bg-card2: #fff0f0;
+    --text: #1a0505;
+    --text-muted: #8b3030;
+    --text-dim: #c9908f;
+    --border: rgba(239,68,68,0.15);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+    transition: background 0.35s, color 0.35s;
+  }
+  ::selection { background: var(--accent); color: #fff; }
+  a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+  a:hover { opacity: 0.75; }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 9px; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    height: var(--nav-h);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 6%;
+    background: rgba(12,7,7,0.88);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.35s;
+  }
+  [data-theme="light"] nav { background: rgba(255,245,245,0.92); }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900; font-size: 1.2rem; color: var(--text); letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.03em; }
+  .nav-links a:hover { color: var(--accent); opacity: 1; }
+  #theme-toggle {
+    background: none; border: 1px solid var(--border); border-radius: 50%;
+    width: 36px; height: 36px; cursor: pointer; font-size: 0.95rem;
+    color: var(--text-muted); display: flex; align-items: center; justify-content: center;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  #theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .hamburger {
+    display: none; background: none; border: none;
+    cursor: pointer; flex-direction: column; gap: 5px; padding: 4px;
+  }
+  .hamburger span { display: block; width: 22px; height: 2px; background: var(--text-muted); border-radius: 2px; }
+  .mobile-menu {
+    display: none; position: fixed; top: var(--nav-h); left: 0; right: 0;
+    background: var(--bg-2); border-bottom: 1px solid var(--border);
+    padding: 1.5rem 6%; z-index: 99; flex-direction: column; gap: 1.2rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { color: var(--text-muted); font-size: 1rem; font-weight: 600; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: calc(var(--nav-h) + 5rem) 6% 5rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 60% 55% at 70% 35%, rgba(248,113,113,0.1) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 40% at 10% 80%, rgba(220,38,38,0.07) 0%, transparent 60%);
+  }
+  /* Grid lines decoration */
+  .hero-grid-lines {
+    position: absolute; inset: 0; pointer-events: none; opacity: 0.03;
+    background-image: linear-gradient(var(--accent) 1px, transparent 1px),
+                      linear-gradient(90deg, var(--accent) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .orb {
+    position: absolute; border-radius: 50%; pointer-events: none; filter: blur(70px);
+    animation: float 14s ease-in-out infinite;
+  }
+  .orb-1 { width: 350px; height: 350px; background: rgba(248,113,113,0.07); top: 5%; right: 5%; }
+  .orb-2 { width: 200px; height: 200px; background: rgba(220,38,38,0.05); bottom: 15%; left: 8%; animation-delay: -5s; }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-25px); } }
+
+  .hero-inner {
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 5rem; align-items: center;
+    max-width: 1200px; margin: 0 auto; width: 100%; position: relative; z-index: 1;
+  }
+  .hero-chip {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--accent-glow); border: 1px solid var(--accent-border);
+    border-radius: 50px; padding: 0.38rem 1.1rem;
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
+    color: var(--accent); text-transform: uppercase; margin-bottom: 1.6rem;
+  }
+  .chip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: blink 2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+  h1.hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5.5vw, 4.4rem);
+    font-weight: 900; line-height: 1.05; letter-spacing: -2px;
+    margin-bottom: 0.6rem;
+  }
+  h1.hero-name .red { color: var(--accent); }
+  .hero-tagline {
+    font-size: 1rem; font-weight: 500; color: var(--text-muted);
+    margin-bottom: 1.8rem; letter-spacing: 0.01em;
+  }
+  .hero-tagline strong { color: var(--accent-3); }
+  .hero-bio {
+    font-size: 0.96rem; color: var(--text-muted);
+    max-width: 500px; line-height: 1.85; margin-bottom: 2.5rem;
+  }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--accent); color: #fff;
+    padding: 0.75rem 2rem; border-radius: 50px;
+    font-weight: 700; font-size: 0.88rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 28px rgba(248,113,113,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 44px rgba(248,113,113,0.55); opacity: 1; }
+  .btn-ghost {
+    border: 1px solid var(--accent-border); color: var(--accent-3);
+    padding: 0.75rem 2rem; border-radius: 50px;
+    font-weight: 600; font-size: 0.88rem;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-ghost:hover { background: var(--accent-glow); transform: translateY(-2px); opacity: 1; }
+
+  .hero-links { display: flex; gap: 0.8rem; margin-top: 2rem; flex-wrap: wrap; }
+  .hero-link-btn {
+    display: flex; align-items: center; gap: 0.5rem;
+    border: 1px solid var(--border); border-radius: 50px;
+    padding: 0.42rem 1.1rem; font-size: 0.78rem; font-weight: 600;
+    color: var(--text-muted); transition: all 0.2s;
+  }
+  .hero-link-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); opacity: 1; }
+
+  .hero-stats { display: flex; gap: 2.2rem; margin-top: 2.5rem; }
+  .stat-n { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 900; color: var(--accent); line-height: 1; }
+  .stat-l { font-size: 0.7rem; color: var(--text-dim); letter-spacing: 0.05em; margin-top: 0.2rem; }
+
+  /* Avatar */
+  .avatar-wrap { position: relative; display: flex; align-items: center; justify-content: center; }
+  .avatar-box {
+    width: clamp(200px, 22vw, 270px);
+    height: clamp(200px, 22vw, 270px);
+    position: relative;
+  }
+  .avatar-ring {
+    position: absolute; inset: -4px;
+    border-radius: 30px;
+    background: conic-gradient(var(--accent), var(--accent-deep), var(--accent-3), var(--accent-deep), var(--accent));
+    animation: rot 10s linear infinite;
+  }
+  @keyframes rot { to { transform: rotate(360deg); } }
+  .avatar-inner {
+    position: absolute; inset: 4px; border-radius: 26px;
+    background: var(--bg-card2);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .avatar-initials {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem; font-weight: 900; color: var(--accent);
+    user-select: none;
+  }
+  .avatar-label {
+    position: absolute; bottom: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: #fff;
+    padding: 0.3rem 1rem; border-radius: 50px;
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
+    white-space: nowrap; box-shadow: 0 4px 18px rgba(248,113,113,0.5);
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 6%; }
+  .sec { max-width: 1200px; margin: 0 auto; }
+  .eyebrow { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.7rem; }
+  .sec-title { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 3.5vw, 2.7rem); font-weight: 900; letter-spacing: -1px; line-height: 1.15; margin-bottom: 0.8rem; }
+  .sec-sub { color: var(--text-muted); font-size: 0.93rem; max-width: 520px; margin-bottom: 3rem; }
+  .rule { width: 40px; height: 3px; background: var(--accent); border-radius: 2px; margin: 0.8rem 0 2.8rem; }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--bg-2); }
+  .exp-list { display: flex; flex-direction: column; gap: 1.4rem; max-width: 780px; }
+  .exp-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 2rem 2.4rem;
+    position: relative; overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  }
+  .exp-card::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--accent);
+  }
+  .exp-card:hover { border-color: var(--accent-border); box-shadow: 0 12px 40px rgba(248,113,113,0.07); transform: translateX(4px); }
+  .exp-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.35rem; }
+  .exp-role { font-size: 1.05rem; font-weight: 800; }
+  .exp-badge {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em;
+    color: var(--accent); background: var(--accent-glow); border: 1px solid var(--accent-border);
+    border-radius: 50px; padding: 0.2rem 0.8rem;
+  }
+  .exp-company { font-size: 0.88rem; color: var(--accent-3); font-weight: 600; margin-bottom: 0.8rem; }
+  .exp-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.75; }
+  .exp-tag-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+  .exp-tag {
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 0.2rem 0.6rem;
+    font-size: 0.72rem; color: var(--text-dim);
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 1.2rem; }
+  .skill-group {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.6rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-group:hover { border-color: var(--accent-border); transform: translateY(-3px); }
+  .sg-title {
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;
+  }
+  .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .pill {
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 0.28rem 0.75rem;
+    font-size: 0.78rem; font-weight: 500; color: var(--text-muted);
+    transition: all 0.18s; cursor: default;
+  }
+  .pill:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
+  .pill.hot { border-color: var(--accent-border); color: var(--accent-3); background: var(--accent-glow); }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--bg-2); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.4rem; }
+  .proj-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 2rem;
+    display: flex; flex-direction: column; gap: 1rem;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .proj-card::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .proj-card:hover { border-color: var(--accent-border); transform: translateY(-6px); box-shadow: 0 24px 60px rgba(248,113,113,0.1); }
+  .proj-card:hover::after { opacity: 1; }
+  .proj-icon-row { display: flex; justify-content: space-between; align-items: flex-start; }
+  .proj-ico { font-size: 2rem; }
+  .proj-lang {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--accent); background: var(--accent-glow); border: 1px solid var(--accent-border);
+    border-radius: 50px; padding: 0.22rem 0.7rem;
+  }
+  .proj-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 800; line-height: 1.3; }
+  .proj-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.75; flex: 1; }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .proj-tag-sm {
+    background: var(--bg-2); border: 1px solid var(--border);
+    border-radius: 5px; padding: 0.18rem 0.55rem;
+    font-size: 0.7rem; color: var(--text-dim);
+  }
+
+  /* ── EDUCATION ── */
+  .edu-list { display: flex; flex-direction: column; gap: 1.2rem; max-width: 760px; }
+  .edu-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.8rem 2rem;
+    display: flex; gap: 1.5rem; align-items: flex-start;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .edu-card:hover { border-color: var(--accent-border); transform: translateX(4px); }
+  .edu-icon {
+    width: 48px; height: 48px; flex-shrink: 0;
+    background: var(--accent-glow); border: 1px solid var(--accent-border);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+  }
+  .edu-degree { font-size: 1rem; font-weight: 800; margin-bottom: 0.25rem; line-height: 1.35; }
+  .edu-school { font-size: 0.85rem; color: var(--accent-3); font-weight: 600; margin-bottom: 0.2rem; }
+  .edu-meta { font-size: 0.78rem; color: var(--text-dim); }
+  .edu-gpa {
+    display: inline-block; margin-top: 0.5rem;
+    background: var(--accent-glow); border: 1px solid var(--accent-border);
+    color: var(--accent); border-radius: 50px;
+    font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.7rem;
+  }
+
+  /* ── SKILLS LANGUAGES ── */
+  .lang-grid { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .lang-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.1rem 1.6rem;
+    display: flex; align-items: center; gap: 0.8rem;
+    transition: border-color 0.2s;
+  }
+  .lang-card:hover { border-color: var(--accent-border); }
+  .lang-flag { font-size: 1.4rem; }
+  .lang-name { font-size: 0.88rem; font-weight: 700; }
+
+  /* ── STRENGTHS ── */
+  #strengths { background: var(--bg-2); }
+  .strengths-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+  .strength-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem;
+    text-align: center; transition: all 0.2s;
+  }
+  .strength-card:hover { border-color: var(--accent-border); transform: translateY(-4px); }
+  .strength-ico { font-size: 1.8rem; margin-bottom: 0.7rem; }
+  .strength-name { font-size: 0.88rem; font-weight: 700; }
+
+  /* ── CONTACT ── */
+  .contact-box {
+    max-width: 700px; margin: 0 auto;
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 28px; padding: 4rem;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .contact-box::before {
+    content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+    width: 260px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+  .contact-box::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 100px;
+    background: radial-gradient(ellipse at center bottom, rgba(248,113,113,0.07), transparent);
+  }
+  .contact-email {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 2.5vw, 1.35rem); font-weight: 900;
+    color: var(--accent-3); margin: 1.5rem 0; word-break: break-all;
+  }
+  .contact-sub { font-size: 0.93rem; color: var(--text-muted); margin-bottom: 2rem; max-width: 440px; margin-left: auto; margin-right: auto; }
+  .contact-row { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; position: relative; z-index: 1; }
+  .c-btn {
+    display: flex; align-items: center; gap: 0.5rem;
+    border: 1px solid var(--border); border-radius: 50px;
+    padding: 0.6rem 1.4rem; font-size: 0.82rem; font-weight: 600;
+    color: var(--text-muted); transition: all 0.2s;
+  }
+  .c-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); opacity: 1; }
+
+  /* ── FOOTER ── */
+  footer { text-align: center; padding: 2.2rem 6%; border-top: 1px solid var(--border); font-size: 0.78rem; color: var(--text-dim); }
+
+  /* ── REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  .rd1 { transition-delay: 0.08s; }
+  .rd2 { transition-delay: 0.16s; }
+  .rd3 { transition-delay: 0.24s; }
+  .rd4 { transition-delay: 0.32s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 3.5rem; }
+    .avatar-wrap { order: -1; }
+    h1.hero-name, .hero-tagline, .hero-chip { text-align: center; }
+    .hero-bio { margin: 0 auto 2.5rem; }
+    .hero-ctas, .hero-links, .hero-stats { justify-content: center; }
+    .contact-box { padding: 2.5rem 1.5rem; }
+  }
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    section { padding: 4rem 5%; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">GPK<span>.</span></div>
+  <div class="nav-links">
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#strengths">Strengths</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div style="display:flex;gap:0.8rem;align-items:center;">
+    <button id="theme-toggle" title="Toggle theme">🌙</button>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#experience" onclick="closeMobile()">Experience</a>
+  <a href="#skills" onclick="closeMobile()">Skills</a>
+  <a href="#projects" onclick="closeMobile()">Projects</a>
+  <a href="#education" onclick="closeMobile()">Education</a>
+  <a href="#strengths" onclick="closeMobile()">Strengths</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-chip"><span class="chip-dot"></span>Mechanical Engineer · Seeking Opportunities</div>
+      <h1 class="hero-name">Gayakwada<br/><span class="red">Prashanth</span><br/>Kumar</h1>
+      <p class="hero-tagline"><strong>NDT Technician</strong> · CAD Designer · Mechanical Engineer</p>
+      <p class="hero-bio">
+        Fast-paced learner with hands-on internship experience at Tata Lockheed Martin Aerostructures Limited in Non-Destructive Testing and Quality. Equipped with advanced CAD skills, programming knowledge, and a drive to bring engineering excellence to every challenge.
+      </p>
+      <div class="hero-ctas">
+        <a href="#experience" class="btn-primary">View Experience</a>
+        <a href="#contact" class="btn-ghost">Get in Touch</a>
+      </div>
+      <div class="hero-links">
+        <a href="https://www.linkedin.com/in/prashanth0608/" target="_blank" class="hero-link-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a href="mailto:gayakwadprashanthrao6@gmail.com" class="hero-link-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>
+          Email
+        </a>
+        <a href="tel:+916304009778" class="hero-link-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .72h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.49a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Call
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-n">2</div><div class="stat-l">Internships</div></div>
+        <div><div class="stat-n">9.01</div><div class="stat-l">B.Tech CGPA</div></div>
+        <div><div class="stat-n">10</div><div class="stat-l">SSC GPA</div></div>
+        <div><div class="stat-n">NDT</div><div class="stat-l">Certified</div></div>
+      </div>
+    </div>
+    <div class="avatar-wrap">
+      <div class="avatar-box">
+        <div class="avatar-ring"></div>
+        <div class="avatar-inner">
+          <div class="avatar-initials">GP</div>
+        </div>
+        <div class="avatar-label">Mech. Engineer · NDT</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec">
+    <div class="eyebrow reveal">Experience</div>
+    <h2 class="sec-title reveal rd1">Industry Exposure</h2>
+    <div class="rule reveal rd2"></div>
+    <div class="exp-list">
+      <div class="exp-card reveal rd2">
+        <div class="exp-top">
+          <div class="exp-role">Quality Department Intern — NDT</div>
+          <div class="exp-badge">6 Months</div>
+        </div>
+        <div class="exp-company">Tata Lockheed Martin Aerostructures Limited, Hyderabad</div>
+        <div class="exp-desc">
+          Gained hands-on experience in Non-Destructive Testing (NDT) within the Quality Department of one of India's premier aerospace manufacturing facilities — a joint venture between Tata Advanced Systems and Lockheed Martin. Performed Ultrasonic Inspection and evaluated results for structural integrity of aerospace components.
+        </div>
+        <div class="exp-tag-row">
+          <span class="exp-tag">Non-Destructive Testing</span>
+          <span class="exp-tag">Ultrasonic Inspection</span>
+          <span class="exp-tag">Quality Control</span>
+          <span class="exp-tag">Aerospace</span>
+        </div>
+      </div>
+      <div class="exp-card reveal rd3">
+        <div class="exp-top">
+          <div class="exp-role">Engineering Intern</div>
+          <div class="exp-badge">1 Month</div>
+        </div>
+        <div class="exp-company">Signode India Limited</div>
+        <div class="exp-desc">
+          Completed a focused internship at Signode India Limited, a global leader in transit packaging systems, gaining exposure to industrial manufacturing processes, engineering operations, and quality standards in a production environment.
+        </div>
+        <div class="exp-tag-row">
+          <span class="exp-tag">Industrial Manufacturing</span>
+          <span class="exp-tag">Engineering Operations</span>
+          <span class="exp-tag">Quality Standards</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec">
+    <div class="eyebrow reveal">Skills</div>
+    <h2 class="sec-title reveal rd1">Technical Arsenal</h2>
+    <p class="sec-sub reveal rd2">A blend of mechanical engineering expertise, CAD mastery, NDT certification, and programming capability.</p>
+    <div class="skills-grid">
+      <div class="skill-group reveal rd1">
+        <div class="sg-title"><span>🔬</span> NDT & Testing</div>
+        <div class="pills">
+          <span class="pill hot">Non-Destructive Testing</span>
+          <span class="pill hot">Destructive Testing</span>
+          <span class="pill hot">Ultrasonic Inspection</span>
+          <span class="pill">Quality Control</span>
+        </div>
+      </div>
+      <div class="skill-group reveal rd2">
+        <div class="sg-title"><span>📐</span> CAD & Design</div>
+        <div class="pills">
+          <span class="pill hot">AutoCAD</span>
+          <span class="pill hot">PTC CREO</span>
+          <span class="pill hot">Fusion 360</span>
+          <span class="pill hot">SolidWorks</span>
+        </div>
+      </div>
+      <div class="skill-group reveal rd3">
+        <div class="sg-title"><span>💻</span> Programming</div>
+        <div class="pills">
+          <span class="pill hot">Python</span>
+          <span class="pill">C Language</span>
+          <span class="pill">MS Office Suite</span>
+        </div>
+      </div>
+      <div class="skill-group reveal rd4">
+        <div class="sg-title"><span>🌐</span> Languages</div>
+        <div class="pills">
+          <span class="pill">English</span>
+          <span class="pill">Telugu</span>
+          <span class="pill">Hindi</span>
+          <span class="pill">Marathi</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec">
+    <div class="eyebrow reveal">Projects</div>
+    <h2 class="sec-title reveal rd1">Engineering Projects</h2>
+    <p class="sec-sub reveal rd2">Real-world mechanical engineering projects spanning electric mobility and classical mechanics.</p>
+    <div class="projects-grid">
+      <div class="proj-card reveal rd1">
+        <div class="proj-icon-row">
+          <div class="proj-ico">⚡</div>
+          <div class="proj-lang">Design & Fabrication</div>
+        </div>
+        <div class="proj-name">Aero Scoot — Compact Electric Scooter for Urban Mobility</div>
+        <div class="proj-desc">Design and fabrication of a compact electric scooter engineered for urban mobility. The project integrates aerodynamic principles with electric drivetrain design, focusing on efficiency, compactness, and sustainability for city commuting.</div>
+        <div class="proj-tags">
+          <span class="proj-tag-sm">Electric Vehicle</span>
+          <span class="proj-tag-sm">CAD Design</span>
+          <span class="proj-tag-sm">Fabrication</span>
+          <span class="proj-tag-sm">Aerodynamics</span>
+          <span class="proj-tag-sm">Urban Mobility</span>
+        </div>
+      </div>
+      <div class="proj-card reveal rd2">
+        <div class="proj-icon-row">
+          <div class="proj-ico">⚙️</div>
+          <div class="proj-lang">Major Project</div>
+        </div>
+        <div class="proj-name">Mini Hacksaw Powered by Beam Engine</div>
+        <div class="proj-desc">A major project involving the design and development of a mini hacksaw mechanism powered by a beam engine — converting rotary motion to reciprocating cutting action. Demonstrates classical mechanical engineering principles in a working prototype.</div>
+        <div class="proj-tags">
+          <span class="proj-tag-sm">Beam Engine</span>
+          <span class="proj-tag-sm">Mechanism Design</span>
+          <span class="proj-tag-sm">Prototype</span>
+          <span class="proj-tag-sm">Kinematics</span>
+          <span class="proj-tag-sm">Manufacturing</span>
+        </div>
+      </div>
+      <div class="proj-card reveal rd3">
+        <div class="proj-icon-row">
+          <div class="proj-ico">🌧️</div>
+          <div class="proj-lang">Automation</div>
+        </div>
+        <div class="proj-name">Automatic Rain Sensing Wipers</div>
+        <div class="proj-desc">An automated rain sensing wiper system that detects rainfall intensity and adjusts wiper speed accordingly — eliminating manual intervention. Combines sensor technology with electro-mechanical actuation for smart automotive applications.</div>
+        <div class="proj-tags">
+          <span class="proj-tag-sm">Sensors</span>
+          <span class="proj-tag-sm">Automation</span>
+          <span class="proj-tag-sm">Automotive</span>
+          <span class="proj-tag-sm">Electronics</span>
+          <span class="proj-tag-sm">Control Systems</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="sec">
+    <div class="eyebrow reveal">Education</div>
+    <h2 class="sec-title reveal rd1">Academic Journey</h2>
+    <div class="rule reveal rd2"></div>
+    <div class="edu-list">
+      <div class="edu-card reveal rd1">
+        <div class="edu-icon">🎓</div>
+        <div>
+          <div class="edu-degree">B.Tech in Mechanical Engineering</div>
+          <div class="edu-school">SR University, Warangal, Telangana</div>
+          <div class="edu-meta">2023 – 2026 (Pursuing)</div>
+          <span class="edu-gpa">CGPA: 9.01</span>
+        </div>
+      </div>
+      <div class="edu-card reveal rd2">
+        <div class="edu-icon">📚</div>
+        <div>
+          <div class="edu-degree">Diploma in Mechanical Engineering</div>
+          <div class="edu-school">Jawaharlal Nehru Government Polytechnic College, Ramanthapur, Hyderabad</div>
+          <div class="edu-meta">2020 – 2023</div>
+          <span class="edu-gpa">GPA: 9.37</span>
+        </div>
+      </div>
+      <div class="edu-card reveal rd3">
+        <div class="edu-icon">🏫</div>
+        <div>
+          <div class="edu-degree">Secondary School Certificate (SSC)</div>
+          <div class="edu-school">Jeevadan High School, Kamareddy</div>
+          <div class="edu-meta">2019 – 2020</div>
+          <span class="edu-gpa">GPA: 10 / 10</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STRENGTHS -->
+<section id="strengths">
+  <div class="sec">
+    <div class="eyebrow reveal">Strengths</div>
+    <h2 class="sec-title reveal rd1">Core Attributes</h2>
+    <div class="rule reveal rd2"></div>
+    <div class="strengths-grid">
+      <div class="strength-card reveal rd1">
+        <div class="strength-ico">🧠</div>
+        <div class="strength-name">Problem-Solving & Critical Thinking</div>
+      </div>
+      <div class="strength-card reveal rd2">
+        <div class="strength-ico">🔄</div>
+        <div class="strength-name">Adaptability to Changing Environments</div>
+      </div>
+      <div class="strength-card reveal rd3">
+        <div class="strength-ico">🗣️</div>
+        <div class="strength-name">Communication — Verbal & Written</div>
+      </div>
+      <div class="strength-card reveal rd4">
+        <div class="strength-ico">⏱️</div>
+        <div class="strength-name">Time Management & Prioritization</div>
+      </div>
+      <div class="strength-card reveal rd1">
+        <div class="strength-ico">😊</div>
+        <div class="strength-name">Positive Attitude</div>
+      </div>
+      <div class="strength-card reveal rd2">
+        <div class="strength-ico">🚀</div>
+        <div class="strength-name">Fast-Paced Learner</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec" style="display:flex;flex-direction:column;align-items:center;">
+    <div class="eyebrow reveal" style="text-align:center;">Contact</div>
+    <h2 class="sec-title reveal rd1" style="text-align:center;">Let's Connect</h2>
+    <div class="contact-box reveal rd2">
+      <p style="font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);">Open to Roles in Mechanical Engineering, NDT & Quality</p>
+      <div class="contact-email">gayakwadprashanthrao6@gmail.com</div>
+      <p class="contact-sub">Whether it's a full-time role, internship, or collaboration in mechanical engineering or NDT — I'm ready to bring dedication and precision to your team.</p>
+      <a href="mailto:gayakwadprashanthrao6@gmail.com" class="btn-primary" style="display:inline-block;position:relative;z-index:1;">Send a Message →</a>
+      <div class="contact-row">
+        <a href="https://www.linkedin.com/in/prashanth0608/" target="_blank" class="c-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+        <a href="tel:+916304009778" class="c-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .72h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.49a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          +91 6304009778
+        </a>
+        <a href="mailto:gayakwadprashanthrao6@gmail.com" class="c-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 01-2.06 0L2 7"/></svg>
+          Email
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Designed & built for <strong>Gayakwada Prashanth Kumar</strong> · Warangal, Telangana · 2026</p>
+</footer>
+
+<script>
+  // Theme
+  const toggle = document.getElementById('theme-toggle');
+  toggle.addEventListener('click', () => {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+    toggle.textContent = dark ? '🌙' : '☀️';
+  });
+  // Mobile
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  });
+  function closeMobile() { document.getElementById('mobile-menu').classList.remove('open'); }
+  // Reveal
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  // Nav active
+  const secs = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    secs.forEach(s => { if (window.scrollY >= s.offsetTop - 100) cur = s.id; });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
